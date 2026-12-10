@@ -4,12 +4,13 @@
              xmlns:local="clr-namespace:Velosiped"
              StartupUri="Views/LoginWindow.xaml">
     <Application.Resources>
-        <!-- Цвета по руководству по стилю (Приложение 3) -->
+        <!-- Цвета по руководству по стилю (Вариант № 4 — МирИгрушек) -->
         <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#6A5ACD"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#4B0082"/>
-        <SolidColorBrush x:Key="HighDiscountBrush" Color="#483D8B"/>
-        <SolidColorBrush x:Key="OutOfStockBrush" Color="#D3D3D3"/>
+        <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#F5DEB3"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
+        <SolidColorBrush x:Key="HighDiscountBrush" Color="#FFDEAD"/>
+        <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
+
 
         <!-- Базовый стиль для всех окон -->
         <Style TargetType="Window">
@@ -42,7 +43,7 @@
                                 CornerRadius="3">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
-                                              TextElement.Foreground="White"/>
+                                              TextElement.Foreground="#1A1A1A"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>

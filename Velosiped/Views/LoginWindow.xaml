@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Velosiped.Views"
         mc:Ignorable="d"
-        Title="Авторизация — ВелоМагазин" Height="420" Width="420"
+        Title="Авторизация — МирИгрушек" Height="420" Width="420"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <Grid Margin="24">
         <Grid.RowDefinitions>

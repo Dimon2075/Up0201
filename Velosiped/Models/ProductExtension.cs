@@ -87,18 +87,21 @@ namespace Velosiped
         }
 
 
+        // Подсветка карточки по требованиям Варианта № 4:
+        // остаток == 0 -> голубой (#ADD8E6); скидка > 17% -> #FFDEAD; иначе белый
         public Brush CardBackground
         {
             get
             {
                 if (StockQuantity == 0)
-                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D3D3D3"));
-                if (Discount > 15)
-                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#483D8B"));
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ADD8E6"));
+                if (Discount > 17)
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
                 return Brushes.White;
             }
         }
 
-        public Brush CardForeground => (StockQuantity > 0 && Discount > 15) ? Brushes.White : Brushes.Black;
+        public Brush CardForeground => Brushes.Black;
+
     }
 }

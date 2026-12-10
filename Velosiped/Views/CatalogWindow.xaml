@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Velosiped.Views"
         mc:Ignorable="d"
-        Title="Каталог товаров — ВелоМагазин" Height="760" Width="1180"
+        Title="Каталог товаров — МирИгрушек" Height="760" Width="1180"
         MinHeight="600" MinWidth="950"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
@@ -31,7 +31,7 @@
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="/Images/icon.png" Height="42" Margin="0,0,12,0"/>
-                    <TextBlock Text="ВелоМагазин — Каталог товаров" FontSize="20" FontWeight="Bold"
+                    <TextBlock Text="МирИгрушек — Каталог товаров" FontSize="20" FontWeight="Bold"
                                Foreground="White" VerticalAlignment="Center"/>
                 </StackPanel>
 
@@ -59,7 +59,7 @@
                     <TextBox x:Name="SearchTextBox" Width="280" TextChanged="FilterControls_Changed"/>
                 </StackPanel>
 
-                <!-- Сортировка -->
+                <!-- Сортировка (только по количеству и цене) -->
                 <StackPanel Margin="0,0,16,4">
                     <TextBlock Text="Сортировка:" FontSize="12" Margin="0,0,0,3"/>
                     <ComboBox x:Name="SortComboBox" Width="230" SelectionChanged="FilterControls_Changed" SelectedIndex="0">
@@ -68,21 +68,15 @@
                         <ComboBoxItem Content="Количество: по убыванию"/>
                         <ComboBoxItem Content="Цена: по возрастанию"/>
                         <ComboBoxItem Content="Цена: по убыванию"/>
-                        <ComboBoxItem Content="Скидка: по возрастанию"/>
-                        <ComboBoxItem Content="Скидка: по убыванию"/>
                     </ComboBox>
                 </StackPanel>
 
-                <!-- Фильтр по диапазону скидки -->
+                <!-- Фильтр по поставщику -->
                 <StackPanel Margin="0,0,16,4">
-                    <TextBlock Text="Фильтр по скидке:" FontSize="12" Margin="0,0,0,3"/>
-                    <ComboBox x:Name="DiscountFilterComboBox" Width="180" SelectionChanged="FilterControls_Changed" SelectedIndex="0">
-                        <ComboBoxItem Content="Все диапазоны"/>
-                        <ComboBoxItem Content="0-11,99%"/>
-                        <ComboBoxItem Content="12-18,99%"/>
-                        <ComboBoxItem Content="19% и более"/>
-                    </ComboBox>
+                    <TextBlock Text="Поставщик:" FontSize="12" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="SupplierFilterComboBox" Width="200" SelectionChanged="FilterControls_Changed"/>
                 </StackPanel>
+
 
                 <!-- Счётчик записей -->
                 <TextBlock x:Name="CountTextBlock" VerticalAlignment="Bottom" Margin="8,0,0,8"

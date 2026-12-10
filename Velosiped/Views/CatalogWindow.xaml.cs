@@ -49,13 +49,18 @@ namespace Velosiped.Views
         {
             try
             {
-                using (var db = new VelosipedEntities())
+                using (var db = new MirIgrushekEntities())
                 {
                     _allProducts = db.Products
                         .Include(p => p.Categories)
                         .Include(p => p.Manufacturers)
                         .Include(p => p.Suppliers)
                         .ToList();
+
+                    var suppliers = new List<string> { "Все поставщики" };
+                    suppliers.AddRange(db.Suppliers.Select(s => s.SupplierName).OrderBy(n => n).ToList());
+                    SupplierFilterComboBox.ItemsSource = suppliers;
+                    SupplierFilterComboBox.SelectedIndex = 0;
                 }
 
                 ApplyFiltersAndSort();
@@ -67,6 +72,7 @@ namespace Velosiped.Views
                     "Ошибка базы данных", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         // Фильтрация, поиск и сортировка в реальном времени
         private void ApplyFiltersAndSort()
@@ -89,24 +95,15 @@ namespace Velosiped.Views
                     (p.Suppliers != null && p.Suppliers.SupplierName.ToLower().Contains(search)));
             }
 
-            // 2. Фильтрация по диапазонам скидки
-            if (FilterPanel.Visibility == Visibility.Visible && DiscountFilterComboBox.SelectedIndex > 0)
+            // 2. Фильтрация по поставщику
+            if (FilterPanel.Visibility == Visibility.Visible &&
+                SupplierFilterComboBox.SelectedItem is string selectedSupplier &&
+                selectedSupplier != "Все поставщики")
             {
-                switch (DiscountFilterComboBox.SelectedIndex)
-                {
-                    case 1: // 0-11,99%
-                        query = query.Where(p => p.Discount >= 0 && p.Discount < 12);
-                        break;
-                    case 2: // 12-18,99%
-                        query = query.Where(p => p.Discount >= 12 && p.Discount < 19);
-                        break;
-                    case 3: // 19% и более
-                        query = query.Where(p => p.Discount >= 19);
-                        break;
-                }
+                query = query.Where(p => p.Suppliers != null && p.Suppliers.SupplierName == selectedSupplier);
             }
 
-            // 3. Сортировка
+            // 3. Сортировка (по количеству и цене)
             if (FilterPanel.Visibility == Visibility.Visible && SortComboBox.SelectedIndex > 0)
             {
                 switch (SortComboBox.SelectedIndex)
@@ -115,10 +112,9 @@ namespace Velosiped.Views
                     case 2: query = query.OrderByDescending(p => p.StockQuantity); break;
                     case 3: query = query.OrderBy(p => p.FinalPrice); break;
                     case 4: query = query.OrderByDescending(p => p.FinalPrice); break;
-                    case 5: query = query.OrderBy(p => p.Discount); break;
-                    case 6: query = query.OrderByDescending(p => p.Discount); break;
                 }
             }
+
 
             var result = query.ToList();
             ProductsListBox.ItemsSource = result;
@@ -190,7 +186,7 @@ namespace Velosiped.Views
 
             try
             {
-                using (var db = new VelosipedEntities())
+                using (var db = new MirIgrushekEntities())
                 {
                     // Проверка наличия товара в заказах
                     bool isInOrder = db.OrderItems.Any(oi => oi.ProductId == selected.ProductId);

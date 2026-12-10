@@ -13,10 +13,10 @@ namespace Velosiped
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class VelosipedEntities : DbContext
+    public partial class MirIgrushekEntities : DbContext
     {
-        public VelosipedEntities()
-            : base("name=VelosipedEntities")
+        public MirIgrushekEntities()
+            : base("name=MirIgrushekEntities")
         {
         }
     
