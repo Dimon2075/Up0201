@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a47a45139f9f491bad73f492e374eef4" Name="Diagram1">
+        <EntityTypeShape EntityType="VelosipedModel.Categories" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.Manufacturers" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.Orders" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.PickupPoints" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.Roles" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.Suppliers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VelosipedModel.Users" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
+        <AssociationConnector Association="VelosipedModel.FK__Products__Catego__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__Products__Manufa__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__OrderItem__Order__0C85DE4D" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__OrderItem__Produ__0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__Orders__OrderSta__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__Orders__PickupPo__06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__Orders__UserId__07C12930" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__Products__Suppli__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="VelosipedModel.FK__Users__RoleId__6C190EBB" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

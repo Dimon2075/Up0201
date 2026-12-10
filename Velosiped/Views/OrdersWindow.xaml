@@ -1,0 +1,101 @@
+﻿<Window x:Class="Velosiped.Views.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosiped.Views"
+        mc:Ignorable="d"
+        Title="Список заказов — ВелоМагазин" Height="700" Width="1050"
+        MinHeight="550" MinWidth="850"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка окна -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="/Images/icon.png" Height="40" Margin="0,0,12,0"/>
+                    <TextBlock Text="ВелоМагазин — Заказы" FontSize="20" FontWeight="Bold"
+                               Foreground="White" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Правый верхний угол: ФИО и Выход -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="UserFullNameText" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="UserRoleText" FontSize="12" Foreground="#E6E6FA" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    <Button Content="Выход" Click="LogoutButton_Click" Padding="14,6"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Список карточек заказов по макету ДЭ -->
+        <ListBox x:Name="OrdersListBox" Grid.Row="1" Margin="14"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 MouseDoubleClick="OrdersListBox_MouseDoubleClick">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" BorderBrush="{StaticResource SecondaryBackgroundBrush}"
+                            BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="160"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Левая часть карточки -->
+                            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                <TextBlock Text="{Binding OrderArticlesSummary, StringFormat='Артикул заказа: {0}'}"
+                                           FontWeight="Bold" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                <TextBlock Text="{Binding OrderStatuses.StatusName, StringFormat='Статус заказа: {0}'}"
+                                           Margin="0,0,0,3"/>
+                                <TextBlock Text="{Binding PickupPoints.Address, StringFormat='Адрес пункта выдачи: {0}'}"
+                                           TextWrapping="Wrap" Margin="0,0,0,3"/>
+                                <TextBlock Text="{Binding OrderDateFormatted, StringFormat='Дата заказа: {0}'}"/>
+                            </StackPanel>
+
+                            <!-- Правая часть карточки: Дата доставки -->
+                            <Border Grid.Column="1" BorderBrush="#CCCCCC" BorderThickness="1,0,0,0" Padding="10,0,0,0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Дата доставки" FontSize="13" Foreground="Gray"
+                                               HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding DeliveryDateFormatted}" FontSize="16" FontWeight="Bold"
+                                               Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Нижняя панель кнопок -->
+        <Border Grid.Row="2" Background="#F4F2FF" Padding="16,10"
+                BorderBrush="{StaticResource SecondaryBackgroundBrush}" BorderThickness="0,1,0,0">
+            <Grid>
+                <Button Content="Назад к товарам" HorizontalAlignment="Left" Click="BackButton_Click"
+                        Background="{StaticResource SecondaryBackgroundBrush}"/>
+
+                <!-- Кнопки управления заказами (только Администратор) -->
+                <StackPanel x:Name="AdminOrderButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Добавить заказ" Click="AddOrderButton_Click" Margin="0,0,10,0"/>
+                    <Button Content="Редактировать" Click="EditOrderButton_Click" Margin="0,0,10,0"/>
+                    <Button Content="Удалить" Click="DeleteOrderButton_Click" Background="#B22222"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

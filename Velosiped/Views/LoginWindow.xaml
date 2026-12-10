@@ -1,0 +1,40 @@
+﻿<Window x:Class="Velosiped.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosiped.Views"
+        mc:Ignorable="d"
+        Title="Авторизация — ВелоМагазин" Height="420" Width="420"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Логотип и заголовок -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <Image Source="/Images/icon.png" Height="64" Margin="0,0,0,8"/>
+            <TextBlock Text="Вход в систему" FontSize="20" FontWeight="Bold"
+                       Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Поля ввода -->
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <TextBlock Text="Логин:" Margin="0,0,0,4"/>
+            <TextBox x:Name="LoginTextBox" Margin="0,0,0,14"/>
+
+            <TextBlock Text="Пароль:" Margin="0,0,0,4"/>
+            <PasswordBox x:Name="PasswordBox" Margin="0,0,0,18"/>
+
+            <Button Content="Войти" Click="LoginButton_Click" Height="36" Margin="0,0,0,10"/>
+            <Button Content="Войти как гость" Click="GuestButton_Click" Height="36"
+                    Background="{StaticResource SecondaryBackgroundBrush}"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="Введите учетные данные или продолжите как гость"
+                   FontSize="12" Foreground="Gray" HorizontalAlignment="Center"/>
+    </Grid>
+</Window>

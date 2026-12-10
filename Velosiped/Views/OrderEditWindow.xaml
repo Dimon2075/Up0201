@@ -1,0 +1,96 @@
+﻿<Window x:Class="Velosiped.Views.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosiped.Views"
+        mc:Ignorable="d"
+        Title="Заказ — ВелоМагазин" Height="640" Width="620"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderTextBlock" Grid.Row="0" Text="Новый заказ"
+                   FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,12"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <StackPanel x:Name="IdPanel" Margin="0,0,0,10">
+                    <TextBlock Text="Номер заказа:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="IdTextBox" IsReadOnly="True" Background="#EEEEEE"/>
+                </StackPanel>
+
+                <TextBlock Text="Статус заказа *:" Margin="0,0,0,3"/>
+                <ComboBox x:Name="StatusComboBox" DisplayMemberPath="StatusName" SelectedValuePath="OrderStatusId"
+                          FontFamily="Arial" FontSize="14" Padding="6,4" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Адрес пункта выдачи *:" Margin="0,0,0,3"/>
+                <ComboBox x:Name="PickupPointComboBox" DisplayMemberPath="Address" SelectedValuePath="PickupPointId"
+                          FontFamily="Arial" FontSize="14" Padding="6,4" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Клиент *:" Margin="0,0,0,3"/>
+                <ComboBox x:Name="ClientComboBox" DisplayMemberPath="FullName" SelectedValuePath="UserId"
+                          FontFamily="Arial" FontSize="14" Padding="6,4" Margin="0,0,0,10"/>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Дата заказа *:" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="OrderDatePicker" FontFamily="Arial" FontSize="14"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Дата доставки *:" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="DeliveryDatePicker" FontFamily="Arial" FontSize="14"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Код получения *:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="PickupCodeTextBox"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Состав заказа (добавление позиций товаров) -->
+                <TextBlock Text="Состав заказа *:" FontWeight="Bold" Margin="0,6,0,6"/>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="ProductComboBox" Grid.Column="0" DisplayMemberPath="ProductName"
+                              SelectedValuePath="ProductId" FontFamily="Arial" FontSize="13" Margin="0,0,8,0"/>
+                    <TextBox x:Name="ItemQuantityTextBox" Grid.Column="1" Text="1" Margin="0,0,8,0"/>
+                    <Button Grid.Column="2" Content="+ Добавить" Click="AddItemButton_Click"
+                            Padding="10,4" Background="{StaticResource SecondaryBackgroundBrush}"/>
+                </Grid>
+
+                <ListBox x:Name="OrderItemsListBox" Height="130" Margin="0,0,0,6">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Width="530">
+                                <TextBlock Text="{Binding DisplayText}" VerticalAlignment="Center"/>
+                                <Button Content="Удалить" HorizontalAlignment="Right" Padding="8,2"
+                                        Background="#B22222" Click="RemoveItemButton_Click" Tag="{Binding}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Button Content="Назад" HorizontalAlignment="Left" Click="BackButton_Click"
+                    Background="{StaticResource SecondaryBackgroundBrush}"/>
+            <Button Content="Сохранить" HorizontalAlignment="Right" Click="SaveButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

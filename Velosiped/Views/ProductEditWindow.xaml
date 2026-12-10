@@ -1,0 +1,103 @@
+﻿<Window x:Class="Velosiped.Views.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosiped.Views"
+        mc:Ignorable="d"
+       Title="Товар — ВелоМагазин" Height="680" Width="640"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock x:Name="HeaderTextBlock" Grid.Row="0" Text="Добавление товара"
+                   FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
+                   Margin="0,0,0,14"/>
+
+        <!-- Поля формы -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <!-- ID товара (скрыт при добавлении, только чтение при редактировании) -->
+                <StackPanel x:Name="IdPanel" Margin="0,0,0,10">
+                    <TextBlock Text="ID товара:" Margin="0,0,0,3"/>
+                    <TextBox x:Name="IdTextBox" IsReadOnly="True" Background="#EEEEEE"/>
+                </StackPanel>
+
+                <!-- Фото товара (300x200) -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Border BorderBrush="{StaticResource SecondaryBackgroundBrush}" BorderThickness="1"
+                            Width="210" Height="140" Background="White" Margin="0,0,16,0">
+                        <Image x:Name="ProductImage" Stretch="Uniform"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Изображение (макс. 300×200 px):" FontSize="12" Foreground="Gray" Margin="0,0,0,8"/>
+                        <Button Content="Загрузить фото..." Click="SelectPhotoButton_Click"
+                                Background="{StaticResource SecondaryBackgroundBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Text="Артикул *:" Margin="0,0,0,3"/>
+                <TextBox x:Name="ArticleTextBox" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Наименование товара *:" Margin="0,0,0,3"/>
+                <TextBox x:Name="NameTextBox" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Категория товара *:" Margin="0,0,0,3"/>
+                <ComboBox x:Name="CategoryComboBox" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryId"
+                          FontFamily="Arial" FontSize="14" Padding="6,4" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Производитель *:" Margin="0,0,0,3"/>
+                <ComboBox x:Name="ManufacturerComboBox" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerId"
+                          FontFamily="Arial" FontSize="14" Padding="6,4" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Поставщик *:" Margin="0,0,0,3"/>
+                <ComboBox x:Name="SupplierComboBox" DisplayMemberPath="SupplierName" SelectedValuePath="SupplierId"
+                          FontFamily="Arial" FontSize="14" Padding="6,4" Margin="0,0,0,10"/>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Цена (₽) *:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="PriceTextBox" Margin="0,0,0,10"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Количество на складе *:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="StockTextBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Действующая скидка (%) *:" Margin="0,0,0,3"/>
+                        <TextBox x:Name="DiscountTextBox" Text="0"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Описание товара:" Margin="0,0,0,3"/>
+                <TextBox x:Name="DescriptionTextBox" Height="70" TextWrapping="Wrap"
+                         AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Нижние кнопки: Назад и Сохранить -->
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Button Content="Назад" HorizontalAlignment="Left" Click="BackButton_Click"
+                    Background="{StaticResource SecondaryBackgroundBrush}"/>
+            <Button Content="Сохранить" HorizontalAlignment="Right" Click="SaveButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>
