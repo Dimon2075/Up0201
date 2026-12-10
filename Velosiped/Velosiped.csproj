@@ -190,11 +190,11 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="App.Config" />
-    <None Include="docs\ДиаграммаПрецедентовГусаков1.drawio" />
     <EntityDeploy Include="Model1.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\Блок схема и диагрПрец.drawio" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
@@ -205,7 +205,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="db\скрипт.sql" />
+    <Content Include="db\срипт2.sql" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
