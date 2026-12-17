@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{9907A0CE-7670-49EF-AF2A-275141E77BBC}</ProjectGuid>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Exe</OutputType>
     <RootNamespace>Velosiped</RootNamespace>
     <AssemblyName>Velosiped</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -35,11 +35,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>
-    </ApplicationIcon>
+    <ApplicationIcon>Images\icon.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -206,6 +208,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="db\срипт2.sql" />
+    <Resource Include="Images\icon.ico" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -226,7 +229,6 @@
     <Resource Include="Images\7.JPG" />
     <Resource Include="Images\8.JPG" />
     <Resource Include="Images\9.JPG" />
-    <Resource Include="Images\icon.ico" />
     <Resource Include="Images\icon.jpg" />
     <Resource Include="Images\icon.png" />
     <Resource Include="Images\picture.png" />
