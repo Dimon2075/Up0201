@@ -29,7 +29,7 @@ namespace Velosiped.Views
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     var user = db.Users
                         .Include(u => u.Roles)

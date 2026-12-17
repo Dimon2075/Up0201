@@ -13,10 +13,10 @@ namespace Velosiped
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class MirIgrushekEntities : DbContext
+    public partial class StroyMaterialyEntities : DbContext
     {
-        public MirIgrushekEntities()
-            : base("name=MirIgrushekEntities")
+        public StroyMaterialyEntities()
+            : base("name=StroyMaterialyEntities")
         {
         }
     
@@ -34,7 +34,6 @@ namespace Velosiped
         public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Suppliers> Suppliers { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }
 }

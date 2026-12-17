@@ -55,7 +55,7 @@ namespace Velosiped.Views
         {
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     CategoryComboBox.ItemsSource = db.Categories.OrderBy(c => c.CategoryName).ToList();
                     ManufacturerComboBox.ItemsSource = db.Manufacturers.OrderBy(m => m.ManufacturerName).ToList();
@@ -75,7 +75,7 @@ namespace Velosiped.Views
             if (_productId == null)
             {
                 // Режим добавления: поле ID скрыто
-                Title = "Добавление товара — МирИгрушек";
+                Title = "Добавление товара — СтройМатериалы";
                 HeaderTextBlock.Text = "Добавление нового товара";
                 IdPanel.Visibility = Visibility.Collapsed;
                 SetPreviewImage(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "picture.png"));
@@ -83,13 +83,13 @@ namespace Velosiped.Views
             }
 
             // Режим редактирования: ID отображается только для чтения
-            Title = "Редактирование товара — МирИгрушек";
+            Title = "Редактирование товара — СтройМатериалы";
             HeaderTextBlock.Text = "Редактирование товара";
             IdPanel.Visibility = Visibility.Visible;
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     var product = db.Products.Find(_productId.Value);
                     if (product == null)
@@ -238,7 +238,7 @@ namespace Velosiped.Views
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     // Проверка уникальности артикула
                     bool duplicateArticle = db.Products.Any(p => p.Article == article && p.ProductId != (_productId ?? 0));

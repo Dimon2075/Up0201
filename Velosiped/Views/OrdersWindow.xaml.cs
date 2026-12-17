@@ -24,7 +24,7 @@ namespace Velosiped.Views
         {
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     var orders = db.Orders
                         .Include(o => o.OrderStatuses)
@@ -106,7 +106,7 @@ namespace Velosiped.Views
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     var order = db.Orders.Find(selected.OrderId);
                     if (order != null)

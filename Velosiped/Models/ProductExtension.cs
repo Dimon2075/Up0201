@@ -95,13 +95,13 @@ namespace Velosiped
             {
                 if (StockQuantity == 0)
                     return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ADD8E6"));
-                if (Discount > 17)
-                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
+                if (Discount > 12)
+                    return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
                 return Brushes.White;
             }
         }
-
         public Brush CardForeground => Brushes.Black;
+
 
     }
 }

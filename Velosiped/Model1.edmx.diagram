@@ -4,27 +4,26 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="cf7d2a4d87a7484e9b8d22c05971dbbe" Name="Diagram1">
-        <EntityTypeShape EntityType="MirIgrushekModel.Categories" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.Manufacturers" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.Orders" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.PickupPoints" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.Roles" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.Suppliers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="7.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="MirIgrushekModel.Users" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Products__Catego__4F7CD00D" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Products__Manufa__4E88ABD4" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__OrderItem__Order__5BE2A6F2" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__OrderItem__Produ__5CD6CB2B" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Orders__OrderSta__5812160E" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Orders__PickupPo__5629CD9C" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Orders__UserId__571DF1D5" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Products__Suppli__4D94879B" ManuallyRouted="false" />
-        <AssociationConnector Association="MirIgrushekModel.FK__Users__RoleId__48CFD27E" ManuallyRouted="false" />
+      <Diagram DiagramId="28d592cb7dc04f43bbe10093a1fa3ba5" Name="Diagram1">
+        <EntityTypeShape EntityType="StroyMaterialyModel.Categories" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.Manufacturers" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.Orders" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.PickupPoints" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.Roles" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.Suppliers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialyModel.Users" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Products__Catego__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Products__Manufa__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__OrderItem__Order__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__OrderItem__Produ__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Orders__OrderSta__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Orders__PickupPo__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Orders__UserId__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Products__Suppli__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialyModel.FK__Users__RoleId__48CFD27E" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

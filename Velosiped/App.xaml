@@ -3,68 +3,65 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Velosiped"
              StartupUri="Views/LoginWindow.xaml">
-    <Application.Resources>
-        <!-- Цвета по руководству по стилю (Вариант № 4 — МирИгрушек) -->
-        <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#F5DEB3"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
-        <SolidColorBrush x:Key="HighDiscountBrush" Color="#FFDEAD"/>
-        <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
+        <Application.Resources>
+            <!-- Цвета по руководству по стилю (ООО «СтройМатериалы») -->
+            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#DAA520"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="#B8860B"/>
+            <SolidColorBrush x:Key="HighDiscountBrush" Color="#F4A460"/>
+            <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
 
+            <!-- Базовый стиль окон: шрифт Calibri -->
+            <Style TargetType="Window">
+                <Setter Property="FontFamily" Value="Calibri"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="Background" Value="{StaticResource PrimaryBackgroundBrush}"/>
+            </Style>
 
-        <!-- Базовый стиль для всех окон -->
-        <Style TargetType="Window">
-            <Setter Property="FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{StaticResource PrimaryBackgroundBrush}"/>
-        </Style>
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Calibri"/>
+            </Style>
 
-        <!-- Стиль текста -->
-        <Style TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Arial"/>
-        </Style>
-
-        <!-- Акцентная кнопка (#4B0082) с белым текстом -->
-        <Style TargetType="Button">
-            <Setter Property="FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Padding" Value="14,7"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
+            <!-- Акцентная кнопка (#B8860B) с белым текстом -->
+            <Style TargetType="Button">
+                <Setter Property="FontFamily" Value="Calibri"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Padding" Value="14,7"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 Padding="{TemplateBinding Padding}"
                                 CornerRadius="3">
-                            <ContentPresenter HorizontalAlignment="Center"
+                                <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
-                                              TextElement.Foreground="#1A1A1A"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+                                              TextElement.Foreground="White"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
-        <!-- Поля ввода -->
-        <Style TargetType="TextBox">
-            <Setter Property="FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="6,4"/>
-            <Setter Property="BorderBrush" Value="{StaticResource SecondaryBackgroundBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-        </Style>
+            <Style TargetType="TextBox">
+                <Setter Property="FontFamily" Value="Calibri"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="Padding" Value="6,4"/>
+                <Setter Property="BorderBrush" Value="{StaticResource SecondaryBackgroundBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
 
-        <Style TargetType="PasswordBox">
-            <Setter Property="FontFamily" Value="Arial"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Padding" Value="6,4"/>
-            <Setter Property="BorderBrush" Value="{StaticResource SecondaryBackgroundBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-        </Style>
-    </Application.Resources>
-</Application>
+            <Style TargetType="PasswordBox">
+                <Setter Property="FontFamily" Value="Calibri"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="Padding" Value="6,4"/>
+                <Setter Property="BorderBrush" Value="{StaticResource SecondaryBackgroundBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+        </Application.Resources>
+    </Application>

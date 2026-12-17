@@ -49,7 +49,7 @@ namespace Velosiped.Views
         {
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     _allProducts = db.Products
                         .Include(p => p.Categories)
@@ -186,7 +186,7 @@ namespace Velosiped.Views
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     // Проверка наличия товара в заказах
                     bool isInOrder = db.OrderItems.Any(oi => oi.ProductId == selected.ProductId);

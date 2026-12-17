@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Velosiped.Views"
         mc:Ignorable="d"
-       Title="Товар — МирИгрушек" Height="680" Width="640"
+       Title="Товар — СтройМатериалы" Height="680" Width="640"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <Grid Margin="20">
         <Grid.RowDefinitions>

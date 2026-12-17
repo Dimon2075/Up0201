@@ -55,7 +55,7 @@ namespace Velosiped.Views
         {
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     StatusComboBox.ItemsSource = db.OrderStatuses.ToList();
                     PickupPointComboBox.ItemsSource = db.PickupPoints.ToList();
@@ -74,7 +74,7 @@ namespace Velosiped.Views
         {
             if (_orderId == null)
             {
-                Title = "Добавление заказа — МирИгрушек";
+                Title = "Добавление заказа — СтройМатериалы";
                 HeaderTextBlock.Text = "Добавление нового заказа";
                 IdPanel.Visibility = Visibility.Collapsed;
                 OrderDatePicker.SelectedDate = DateTime.Today;
@@ -83,13 +83,13 @@ namespace Velosiped.Views
                 return;
             }
 
-            Title = "Редактирование заказа — МирИгрушек";
+            Title = "Редактирование заказа — СтройМатериалы";
             HeaderTextBlock.Text = "Редактирование заказа";
             IdPanel.Visibility = Visibility.Visible;
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     var order = db.Orders
                         .Include(o => o.OrderItems.Select(oi => oi.Products))
@@ -198,7 +198,7 @@ namespace Velosiped.Views
 
             try
             {
-                using (var db = new MirIgrushekEntities())
+                using (var db = new StroyMaterialyEntities())
                 {
                     Orders order;
                     if (_orderId == null)
